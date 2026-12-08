@@ -44,10 +44,10 @@ def cosine(a, b):
 
 question = os.getenv("Q") or (sys.argv[1] if len(sys.argv) > 1 else "Can I deploy to production on December 28?")
 
-doc_vectors = embed(DOCS)                       # 1. documents -> vectors
-q_vector = embed([question])[0]                 # 2. question -> vector
+doc_vectors = embed(["search_document: " + d for d in DOCS])    # 1. documents -> vectors
+q_vector = embed(["search_query: " + question])[0]              # 2. question -> vector
 ranked = sorted(zip(DOCS, doc_vectors), key=lambda d: cosine(q_vector, d[1]), reverse=True)
-context = [doc for doc, _ in ranked[:2]]        # 3. keep the 2 closest documents
+context = [doc for doc, _ in ranked[:2]]                        # 3. keep the 2 closest documents
 
 print(f"Question: {question}\n\nRetrieved context:")
 for doc, vec in ranked[:2]:

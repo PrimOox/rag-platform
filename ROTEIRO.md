@@ -24,7 +24,7 @@ Outras regras:
 - [x] **4. Entender o RAG.** Rode `make hello-rag`, leia `scripts/hello_rag.py` (60 linhas) e teste outras perguntas: `make hello-rag Q="How much is the home-office allowance?"`. Faça uma pergunta que os documentos não respondem e veja o que acontece.
   *Pronto quando:* você consegue explicar **em inglês, em voz alta**, os 4 passos do RAG (vale gravar e contar como o treino de inglês do dia).
 
-- [ ] **5. Ver o retrieval errar.** Troque a lista `DOCS` por 6 a 10 parágrafos de uma documentação que você conhece (AWS, Trino, Iceberg). Faça perguntas difíceis.
+- [x] **5. Ver o retrieval errar.** Troque a lista `DOCS` por 6 a 10 parágrafos de uma documentação que você conhece (AWS, Trino, Iceberg). Faça perguntas difíceis.
   *Pronto quando:* você anotou em `docs/notes.md` pelo menos um caso em que o documento errado veio em primeiro e por que você acha que isso aconteceu.
 
 ## Semana 2 (08–14/12) — Ingestão na "AWS" local

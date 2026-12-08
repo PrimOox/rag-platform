@@ -7,3 +7,4 @@ __pycache__/
 .terraform.lock.hcl
 setup.log
 *.cmd
+link-git.log
