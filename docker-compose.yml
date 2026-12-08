@@ -1,0 +1,18 @@
+# Local AWS: Floci emulates AWS on http://localhost:4566 (no account, no cost).
+# The Docker socket lets Floci start real containers later (EKS via k3s, Lambda, OpenSearch).
+services:
+  floci:
+    image: floci/floci:latest
+    container_name: floci
+    ports:
+      - "4566:4566"
+    environment:
+      FLOCI_DEFAULT_REGION: us-east-1
+      FLOCI_STORAGE_MODE: persistent        # keep buckets/vectors between restarts
+      FLOCI_STORAGE_PERSISTENT_PATH: /data
+    volumes:
+      - floci-data:/data
+      - /var/run/docker.sock:/var/run/docker.sock
+
+volumes:
+  floci-data:
