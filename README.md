@@ -6,7 +6,7 @@ A multi-tenant Retrieval-Augmented Generation platform designed for AWS — S3, 
 - **Local models:** [Ollama](https://ollama.com) runs the LLM (`qwen3:8b`) and the embedding model (`nomic-embed-text`) on the GPU.
 - **Same code in the cloud:** the AWS SDK only needs a different endpoint, and the model provider switches from Ollama to Bedrock by configuration.
 
-> Work in progress — built step by step. See the roadmap in `ROTEIRO.md`.
+> Work in progress — built step by step.
 
 ## Run it
 
