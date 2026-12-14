@@ -45,6 +45,8 @@ def chunk_text(text: str, size: int = 800, overlap: int = 100) -> list[str]:
         end = start + size
         if end >= len(text):  # last piece
             chunks.append(text[start:].strip())
+            if not chunks[-1]:  # remove empty chunk if text ends with whitespace
+                chunks.pop()
             break
         else:
             # move `end` back to the last space or newline inside text[start:end]
