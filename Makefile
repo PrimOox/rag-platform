@@ -31,3 +31,6 @@ tf-init:         ## install Terraform if needed, then init infra/
 
 tf-apply:        ## create the infrastructure on Floci
 	$(TF) -chdir=infra apply
+
+infra-list:      ## show buckets, vector buckets and indexes on Floci
+	.venv/bin/python scripts/list_infra.py
