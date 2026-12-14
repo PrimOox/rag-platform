@@ -35,26 +35,33 @@ def chunk_text(text: str, size: int = 800, overlap: int = 100) -> list[str]:
     """Split text into chunks of at most `size` characters that never cut a word in half,
     where each chunk starts about `overlap` characters before the previous one ended.
 
-    YOUR TURN. A way to do it (a "sliding window"):
-
-        if overlap >= size: raise ValueError  (the window would never move forward)
-        start = 0, chunks = []
-        while start < len(text):
-            end = start + size
-            if end >= len(text):              # last piece
-                take text[start:] and stop
-            else:
-                move `end` back to the last space or newline inside text[start:end],
-                so the chunk does not cut a word   (hint: text.rfind(" ", start, end))
-            add text[start:end].strip() to chunks, if it is not empty
-            next start = end - overlap, then move it FORWARD to the next space,
-                         so the next chunk also starts at the beginning of a word
-                         (hint: text.find(" ", next_start, end))
-                         and make sure start always grows, or the loop never ends
-
     Edge cases the tests check: empty text -> [], short text -> one chunk.
     """
-    raise NotImplementedError("step 7: implement chunk_text")
+    if overlap >= size:
+        raise ValueError("overlap must be smaller than size")
+    start = 0
+    chunks = []
+    while start < len(text):
+        end = start + size
+        if end >= len(text):  # last piece
+            chunks.append(text[start:].strip())
+            break
+        else:
+            # move `end` back to the last space or newline inside text[start:end]
+            end = max(text.rfind(" ", start, end), text.rfind("\n", start, end))
+            if end == -1:  # no space found, take the whole chunk
+                end = start + size
+            chunk = text[start:end].strip()
+            if chunk:
+                chunks.append(chunk)
+            # next start = end - overlap, then move it FORWARD to the next space
+            next_start = end - overlap
+            next_start = max(next_start, text.find(" ", next_start, len(text)))
+            if next_start == -1:  # no space found, move to the end of the text
+                next_start = len(text)
+            start = max(start + 1, next_start)  # ensure start always grows
+    
+    return chunks
 
 
 def chunk_documents(docs: list[tuple[str, str]], size: int = 800, overlap: int = 100) -> list[Chunk]:
