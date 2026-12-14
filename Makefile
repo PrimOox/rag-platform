@@ -37,3 +37,6 @@ infra-list:      ## show buckets, vector buckets and indexes on Floci
 
 test:            ## run the unit tests
 	.venv/bin/python -m pytest -q
+
+ingest:          ## store a folder of documents: make ingest DIR=data/sample/acme TENANT=acme
+	.venv/bin/python -m rag.ingest $(DIR) $(TENANT)

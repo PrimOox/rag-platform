@@ -21,3 +21,16 @@ for vb in sv.list_vector_buckets().get("vectorBuckets", []):
         info = sv.get_index(vectorBucketName=name, indexName=ix["indexName"])["index"]
         print(f"      index {info['indexName']}: dimension={info['dimension']}, "
               f"metric={info['distanceMetric']}, type={info['dataType']}")
+        tenants, token = {}, None
+        while True:  # count vectors per tenant, page by page
+            kw = {"vectorBucketName": name, "indexName": ix["indexName"], "returnMetadata": True}
+            if token:
+                kw["nextToken"] = token
+            page = sv.list_vectors(**kw)
+            for v in page.get("vectors", []):
+                t = (v.get("metadata") or {}).get("tenant", "?")
+                tenants[t] = tenants.get(t, 0) + 1
+            token = page.get("nextToken")
+            if not token:
+                break
+        print(f"      vectors: {sum(tenants.values())}" + (f" {tenants}" if tenants else ""))
