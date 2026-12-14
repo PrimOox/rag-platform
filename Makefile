@@ -34,3 +34,6 @@ tf-apply:        ## create the infrastructure on Floci
 
 infra-list:      ## show buckets, vector buckets and indexes on Floci
 	.venv/bin/python scripts/list_infra.py
+
+test:            ## run the unit tests
+	.venv/bin/python -m pytest -q
